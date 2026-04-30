@@ -385,7 +385,7 @@
                     </div>
                     <div class="contact-info-content">
                       <div class="contact-info-label">{{ $t('contact.phone') }}</div>
-                      <div class="contact-info-value">+48 791 101 550</div>
+                      <div class="contact-info-value">+48 513 130 304</div>
                     </div>
                   </div>
 
