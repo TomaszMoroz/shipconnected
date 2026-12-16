@@ -5,12 +5,7 @@
     <div id="hero" class="hero-section">
       <div class="hero-columns-vertical">
         <div class="hero-block hero-block-image" style="width: 100%">
-          <q-img
-            src="../assets/images/main.jpeg"
-            :alt="$t('hero.mainImageAlt')"
-            style="width: 100%; height: 100%; object-fit: cover; border-radius: 0"
-            fit="cover"
-          ></q-img>
+          <ShipBlueprint :label="$t('hero.mainImageAlt')" />
         </div>
         <div class="hero-block hero-block-title bg-blue-8 text-white">
           <div>
@@ -30,6 +25,7 @@
             :style="compassStyle"
             fit="contain"
           ></q-img>
+          <WaveReveal :src="mainImg" :play="compassSettled" />
         </div>
       </div>
     </div>
@@ -455,10 +451,14 @@
 <script setup>
 import CareerOffers from '../components/CareerOffers.vue'
 import CareerForm from '../components/CareerForm.vue'
+import ShipBlueprint from '../components/ShipBlueprint.vue'
+import WaveReveal from '../components/WaveReveal.vue'
+import mainImg from '../assets/images/main.jpeg'
 import { ref, computed, onMounted } from 'vue'
 
 const compassImg = ref(null)
 const compassRotation = ref(0)
+const compassSettled = ref(false)
 const compassStyle = computed(() => ({
   width: '720px',
   height: '720px',
@@ -475,6 +475,8 @@ function animateCompassCalibration() {
     compassRotation.value = 40
     setTimeout(() => {
       compassRotation.value = 0
+      // Kompas ustabilizowany po zakończeniu przejścia (1.2 s) i krótkiej pauzie
+      setTimeout(() => (compassSettled.value = true), 1600)
     }, 1200)
   }, 1200)
 }
@@ -2158,6 +2160,7 @@ html {
   font-weight: 900;
   color: #0f172a;
   letter-spacing: 2px;
+  text-transform: uppercase;
 }
 .hero-title-ltd {
   display: inline-block;
