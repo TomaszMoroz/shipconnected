@@ -8,7 +8,24 @@
           <ShipBlueprint :label="$t('hero.mainImageAlt')" />
         </div>
         <div class="hero-block hero-block-title bg-blue-8 text-white">
-          <div>
+          <!-- tło w stylu top baru: ciemniejsze fale przy górnej i dolnej krawędzi -->
+          <svg
+            class="title-wave-bg"
+            viewBox="0 0 1440 200"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path
+              fill="#1565c0"
+              d="M0,0L1440,0L1440,38C1344,52,1248,70,1104,66C960,62,864,26,720,24C576,22,456,58,312,64C192,69,96,52,0,40Z"
+            />
+            <path
+              fill="#1565c0"
+              fill-opacity="0.6"
+              d="M0,200L1440,200L1440,168C1320,150,1200,140,1056,150C912,160,816,184,672,182C528,180,408,152,264,150C168,149,72,160,0,170Z"
+            />
+          </svg>
+          <div class="title-content">
             <h1 class="hero-title">
               <span class="hero-title-inline text-white">{{ $t('hero.title') }}</span>
             </h1>
@@ -25,7 +42,7 @@
             :style="compassStyle"
             fit="contain"
           ></q-img>
-          <WaveReveal :src="mainImg" :play="compassSettled" />
+          <PhotoCrossfade :src="mainImg" :play="compassSettled" />
         </div>
       </div>
     </div>
@@ -452,7 +469,7 @@
 import CareerOffers from '../components/CareerOffers.vue'
 import CareerForm from '../components/CareerForm.vue'
 import ShipBlueprint from '../components/ShipBlueprint.vue'
-import WaveReveal from '../components/WaveReveal.vue'
+import PhotoCrossfade from '../components/PhotoCrossfade.vue'
 import mainImg from '../assets/images/main.jpeg'
 import { ref, computed, onMounted } from 'vue'
 
@@ -2135,6 +2152,28 @@ html {
   height: 0;
   position: relative;
 }
+.hero-block-title {
+  overflow: hidden;
+}
+.title-wave-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.title-content {
+  position: relative;
+  z-index: 1;
+}
+/* Środkowy kafelek z nazwą firmy niższy o 25%; zwolnione miejsce po równo dla animacji górnej i dolnej */
+.hero-block-title {
+  flex: 0.75 1 0;
+}
+.hero-block-image,
+.hero-block-logo {
+  flex: 1.125 1 0;
+}
 .hero-block-image q-img {
   width: 100%;
   height: 100%;
@@ -2145,7 +2184,7 @@ html {
 .hero-title {
   text-align: center;
   margin: 0;
-  padding: 32px 0 12px 0;
+  padding: 16px 0 8px 0;
   font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
   font-weight: 900;
   letter-spacing: 2px;
@@ -2175,7 +2214,7 @@ html {
 }
 .hero-subtitle {
   text-align: center;
-  margin-top: 12px;
+  margin-top: 6px;
   margin-bottom: 0;
   padding: 0 16px;
 }
