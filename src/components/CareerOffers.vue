@@ -441,11 +441,11 @@ function applyOnline() {
   margin: auto;
   border-radius: 24px;
   overflow: hidden;
-  background: #ffffff;
+  background: #111c33;
   box-shadow:
-    0 32px 64px -12px rgba(0, 0, 0, 0.25),
-    0 25px 50px -12px rgba(0, 0, 0, 0.15);
-  border: 1px solid rgba(0, 0, 0, 0.05);
+    0 32px 64px -12px rgba(0, 0, 0, 0.6),
+    0 25px 50px -12px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(148, 163, 184, 0.18);
 }
 
 /* Modal Header */
@@ -454,8 +454,8 @@ function applyOnline() {
   align-items: center;
   justify-content: space-between;
   padding: 32px 32px 24px 32px;
-  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  background: linear-gradient(135deg, #1e293b 0%, #172033 100%);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
   position: relative;
 }
 
@@ -466,7 +466,7 @@ function applyOnline() {
   left: 32px;
   right: 32px;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.3), transparent);
+  background: linear-gradient(90deg, transparent, rgba(96, 165, 250, 0.45), transparent);
 }
 
 .modal-header-content {
@@ -494,13 +494,13 @@ function applyOnline() {
 .job-title {
   font-size: 1.5rem;
   font-weight: 700;
-  color: #1e293b;
+  color: #f1f5f9;
   margin: 0 0 4px 0;
   line-height: 1.3;
 }
 
 .job-company {
-  color: #64748b;
+  color: #94a3b8;
   font-size: 0.875rem;
   font-weight: 500;
   margin: 0;
@@ -509,15 +509,15 @@ function applyOnline() {
 }
 
 .close-btn {
-  color: #64748b;
-  background: rgba(100, 116, 139, 0.1);
+  color: #cbd5e1;
+  background: rgba(148, 163, 184, 0.12);
   border-radius: 12px;
   transition: all 0.2s ease;
 }
 
 .close-btn:hover {
-  background: rgba(100, 116, 139, 0.2);
-  color: #475569;
+  background: rgba(148, 163, 184, 0.22);
+  color: #ffffff;
 }
 
 /* Modal Content */
@@ -532,16 +532,16 @@ function applyOnline() {
 }
 
 .modal-content::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: #0f172a;
 }
 
 .modal-content::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #334155;
   border-radius: 3px;
 }
 
 .modal-content::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #475569;
 }
 
 .content-section {
@@ -560,19 +560,19 @@ function applyOnline() {
 }
 
 .section-icon {
-  color: #3b82f6;
+  color: #60a5fa;
   font-size: 20px;
 }
 
 .section-title {
   font-size: 1.125rem;
   font-weight: 700;
-  color: #1e293b;
+  color: #f1f5f9;
   margin: 0;
 }
 
 .job-description {
-  color: #475569;
+  color: #cbd5e1;
   font-size: 1rem;
   line-height: 1.6;
   margin: 0;
@@ -588,7 +588,7 @@ function applyOnline() {
   position: relative;
   padding-left: 24px;
   margin-bottom: 12px;
-  color: #475569;
+  color: #cbd5e1;
   font-size: 0.95rem;
   line-height: 1.5;
 }
@@ -600,7 +600,7 @@ function applyOnline() {
   top: 8px;
   width: 6px;
   height: 6px;
-  background: #3b82f6;
+  background: #60a5fa;
   border-radius: 50%;
 }
 
@@ -621,15 +621,15 @@ function applyOnline() {
 }
 
 .benefit-check {
-  color: #10b981;
+  color: #34d399;
   font-size: 18px;
   margin-top: 1px;
   flex-shrink: 0;
 }
 
 .benefit-item {
-  background: rgba(16, 185, 129, 0.05);
-  border: 1px solid rgba(16, 185, 129, 0.1);
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(52, 211, 153, 0.2);
   border-radius: 12px;
   padding: 12px 16px;
   margin-bottom: 8px;
@@ -637,8 +637,8 @@ function applyOnline() {
 
 /* Application Section */
 .application-section {
-  background: rgba(59, 130, 246, 0.03);
-  border: 1px solid rgba(59, 130, 246, 0.1);
+  background: rgba(59, 130, 246, 0.08);
+  border: 1px solid rgba(96, 165, 250, 0.2);
   border-radius: 16px;
   padding: 24px;
   margin: 24px -32px 24px -32px;
@@ -649,28 +649,28 @@ function applyOnline() {
 }
 
 .application-text {
-  color: #475569;
+  color: #cbd5e1;
   font-size: 0.95rem;
   line-height: 1.6;
   margin: 0 0 16px 0;
 }
 
 .contact-info {
-  color: #1e293b;
+  color: #e2e8f0;
   font-size: 0.95rem;
   font-weight: 500;
   margin: 0;
 }
 
 .email-link {
-  color: #3b82f6;
+  color: #93c5fd;
   text-decoration: none;
   font-weight: 600;
   transition: color 0.2s ease;
 }
 
 .email-link:hover {
-  color: #1d4ed8;
+  color: #bfdbfe;
   text-decoration: underline;
 }
 
@@ -679,8 +679,8 @@ function applyOnline() {
   display: flex;
   gap: 12px;
   padding: 24px 32px 32px 32px;
-  background: #fafafa;
-  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  background: #0f172a;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
 }
 
 .apply-btn {
@@ -700,11 +700,11 @@ function applyOnline() {
 
 .email-btn {
   flex: 1;
-  border: 2px solid #3b82f6;
-  color: #3b82f6;
+  border: 2px solid #60a5fa;
+  color: #93c5fd;
   border-radius: 16px;
   font-weight: 600;
-  background: white;
+  background: transparent;
   transition: all 0.3s ease;
 }
 
