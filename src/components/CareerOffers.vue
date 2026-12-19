@@ -173,40 +173,47 @@ const emit = defineEmits(['showForm', 'backToOffers'])
 const showDialog = ref(false)
 const activeIdx = ref(0)
 
-const { t } = useI18n()
+const { t, tm, rt } = useI18n()
+
+// Lists (duties, requirements, benefits) are arrays: t() returns only the key for them,
+// so read the raw messages with tm() and render each item with rt()
+function list(key) {
+  const items = tm(key)
+  return Array.isArray(items) ? items.map((item) => rt(item)) : []
+}
 
 const offers = computed(() => [
   {
     title: t('career.offers.slusar.title'),
     short: t('career.offers.slusar.short'),
     description: t('career.offers.slusar.description'),
-    duties: t('career.offers.slusar.duties') || [],
-    requirements: t('career.offers.slusar.requirements') || [],
-    benefits: t('career.offers.slusar.benefits') || [],
+    duties: list('career.offers.slusar.duties'),
+    requirements: list('career.offers.slusar.requirements'),
+    benefits: list('career.offers.slusar.benefits'),
   },
   {
     title: t('career.offers.spawacz.title'),
     short: t('career.offers.spawacz.short'),
     description: t('career.offers.spawacz.description'),
-    duties: t('career.offers.spawacz.duties') || [],
-    requirements: t('career.offers.spawacz.requirements') || [],
-    benefits: t('career.offers.spawacz.benefits') || [],
+    duties: list('career.offers.spawacz.duties'),
+    requirements: list('career.offers.spawacz.requirements'),
+    benefits: list('career.offers.spawacz.benefits'),
   },
   {
     title: t('career.offers.monter_equipment.title'),
     short: t('career.offers.monter_equipment.short'),
     description: t('career.offers.monter_equipment.description'),
-    duties: t('career.offers.monter_equipment.duties') || [],
-    requirements: t('career.offers.monter_equipment.requirements') || [],
-    benefits: t('career.offers.monter_equipment.benefits') || [],
+    duties: list('career.offers.monter_equipment.duties'),
+    requirements: list('career.offers.monter_equipment.requirements'),
+    benefits: list('career.offers.monter_equipment.benefits'),
   },
   {
     title: t('career.offers.monter_kadlubowy.title'),
     short: t('career.offers.monter_kadlubowy.short'),
     description: t('career.offers.monter_kadlubowy.description'),
-    duties: t('career.offers.monter_kadlubowy.duties') || [],
-    requirements: t('career.offers.monter_kadlubowy.requirements') || [],
-    benefits: t('career.offers.monter_kadlubowy.benefits') || [],
+    duties: list('career.offers.monter_kadlubowy.duties'),
+    requirements: list('career.offers.monter_kadlubowy.requirements'),
+    benefits: list('career.offers.monter_kadlubowy.benefits'),
   },
 ])
 
