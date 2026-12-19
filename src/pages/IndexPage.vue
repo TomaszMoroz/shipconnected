@@ -219,14 +219,26 @@
             <h2 class="career-title">{{ $t('career.title') }}</h2>
             <p class="career-subtitle">{{ $t('career.subtitle') }}</p>
             <!-- koniec podtytułu -->
-            <div class="career-email-info q-mt-md q-mb-md text-center">
-              <q-icon name="email" color="primary" size="md" class="q-mr-sm" />
-              <span class="text-white">
-                {{ $t('career.sendCvPrefix') }}
-                <a href="mailto:rekrutacja@shipconnected.com" class="email-link"
-                  >rekrutacja@shipconnected.com</a
+            <div class="career-email-info">
+              <span class="career-email-label">{{ $t('career.sendCvPrefix') }}</span>
+              <div class="career-email-pill">
+                <a :href="`mailto:${recruitmentEmail}`" class="career-email-address">
+                  <q-icon name="mail" size="20px" />
+                  <span>{{ recruitmentEmail }}</span>
+                </a>
+                <q-btn
+                  flat
+                  round
+                  dense
+                  size="sm"
+                  icon="content_copy"
+                  class="career-email-copy"
+                  :aria-label="$t('career.copyEmail')"
+                  @click="copyRecruitmentEmail"
                 >
-              </span>
+                  <q-tooltip>{{ $t('career.copyEmail') }}</q-tooltip>
+                </q-btn>
+              </div>
             </div>
           </div>
 
@@ -472,6 +484,17 @@ import ShipBlueprint from '../components/ShipBlueprint.vue'
 import PhotoCrossfade from '../components/PhotoCrossfade.vue'
 import mainImg from '../assets/images/main.jpeg'
 import { ref, computed, onMounted } from 'vue'
+import { copyToClipboard, useQuasar } from 'quasar'
+import { useI18n } from 'vue-i18n'
+
+const $q = useQuasar()
+const { t } = useI18n()
+const recruitmentEmail = 'rekrutacja@shipconnected.com'
+function copyRecruitmentEmail() {
+  copyToClipboard(recruitmentEmail)
+    .then(() => $q.notify({ type: 'positive', message: t('career.emailCopied'), timeout: 1500 }))
+    .catch(() => {})
+}
 
 // Płynne przewinięcie do sekcji z uwzględnieniem wysokości górnego paska (jak w menu)
 function scrollToSection(id) {
@@ -595,6 +618,50 @@ function onImageError(event) {
   overflow: hidden;
 }
 
+/* Adres rekrutacyjny jako czytelna „pigułka” na ciemnym tle */
+.career-email-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 14px;
+  margin: 24px 0 8px;
+}
+.career-email-label {
+  color: #cbd5e1;
+  font-size: 1rem;
+}
+.career-email-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 6px 4px 16px;
+  border-radius: 999px;
+  background: rgba(59, 130, 246, 0.14);
+  border: 1px solid rgba(96, 165, 250, 0.45);
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+.career-email-pill:hover {
+  background: rgba(59, 130, 246, 0.24);
+  border-color: rgba(147, 197, 253, 0.8);
+}
+.career-email-address {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #bfdbfe;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  text-decoration: none;
+}
+.career-email-address:hover {
+  color: #ffffff;
+}
+.career-email-copy {
+  color: #93c5fd;
+}
 .career-background {
   background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
   position: relative;

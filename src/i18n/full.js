@@ -75,6 +75,8 @@ export default {
       applicationText:
         'Jesteśmy firmą, która dba o swoich pracowników, stawiając na ich rozwój i zadowolenie z wykonywanej pracy.',
       sendCvPrefix: 'Prześlij swoje CV na adres e-mail:',
+      copyEmail: 'Kopiuj adres e-mail',
+      emailCopied: 'Adres e-mail skopiowany',
       applyOnline: 'Aplikuj online',
       offers: {
         slusar: {
@@ -329,6 +331,8 @@ export default {
       application: 'Application',
       applicationText: 'We are a company that cares about its employees and their development.',
       sendCvPrefix: 'Send your CV to:',
+      copyEmail: 'Copy e-mail address',
+      emailCopied: 'E-mail address copied',
       applyOnline: 'Apply online',
       offers: {
         slusar: {

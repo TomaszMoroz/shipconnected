@@ -1,6 +1,6 @@
 <template>
   <div class="career-form">
-    <q-card class="q-pa-lg" style="max-width: 600px; margin: 0 auto">
+    <q-card dark flat class="career-form-card q-pa-lg">
       <q-card-section>
         <div class="row items-center q-mb-md q-col-gutter-md">
           <div class="col-12 col-sm">
@@ -11,75 +11,131 @@
               flat
               icon="arrow_back"
               :label="$t('career.form.backToOffers')"
-              color="primary"
+              color="light-blue-3"
               @click="goBack"
             />
           </div>
         </div>
         <div v-if="props.appliedPosition" class="q-mb-md">
           <q-input
+            dark
+            color="light-blue-3"
             v-model="form.position"
             :label="$t('career.form.positionLabel')"
             readonly
             filled
-            color="primary"
           />
         </div>
         <q-form @submit.prevent="submitForm">
-          <q-input v-model="form.name" :label="$t('career.form.name')" required class="q-mb-md" />
           <q-input
+            dark
+            color="light-blue-3"
+            v-model="form.name"
+            :label="$t('career.form.name')"
+            required
+            class="q-mb-md"
+          />
+          <q-input
+            dark
+            color="light-blue-3"
             v-model="form.birthdate"
             :label="$t('career.form.birthdate')"
             type="date"
             class="q-mb-md"
           />
-          <q-input v-model="form.postcode" :label="$t('career.form.postcode')" class="q-mb-md" />
-          <q-input v-model="form.city" :label="$t('career.form.city')" class="q-mb-md" />
-          <q-input v-model="form.street" :label="$t('career.form.street')" class="q-mb-md" />
           <q-input
+            dark
+            color="light-blue-3"
+            v-model="form.postcode"
+            :label="$t('career.form.postcode')"
+            class="q-mb-md"
+          />
+          <q-input
+            dark
+            color="light-blue-3"
+            v-model="form.city"
+            :label="$t('career.form.city')"
+            class="q-mb-md"
+          />
+          <q-input
+            dark
+            color="light-blue-3"
+            v-model="form.street"
+            :label="$t('career.form.street')"
+            class="q-mb-md"
+          />
+          <q-input
+            dark
+            color="light-blue-3"
             v-model="form.houseNumber"
             :label="$t('career.form.houseNumber')"
             class="q-mb-md"
           />
           <q-input
+            dark
+            color="light-blue-3"
             v-model="form.email"
             :label="$t('career.form.email')"
             type="email"
             class="q-mb-md"
           />
           <q-input
+            dark
+            color="light-blue-3"
             v-model="form.phone"
             :label="$t('career.form.phone')"
             type="tel"
             class="q-mb-md"
           />
           <q-select
+            dark
+            color="light-blue-3"
             v-model="form.education"
             :options="educationOptions"
             :label="$t('career.form.education')"
             class="q-mb-md"
           />
           <q-input
+            dark
+            color="light-blue-3"
             v-model="form.schoolName"
             :label="$t('career.form.schoolName')"
             class="q-mb-md"
           />
           <q-input
+            dark
+            color="light-blue-3"
             v-model="form.schoolYear"
             :label="$t('career.form.schoolYear')"
             class="q-mb-md"
           />
           <q-input
+            dark
+            color="light-blue-3"
             v-model="form.profession"
             :label="$t('career.form.profession')"
             class="q-mb-md"
           />
-          <q-input v-model="form.specialty" :label="$t('career.form.specialty')" class="q-mb-md" />
-          <q-input v-model="form.title" :label="$t('career.form.titleJob')" class="q-mb-md" />
+          <q-input
+            dark
+            color="light-blue-3"
+            v-model="form.specialty"
+            :label="$t('career.form.specialty')"
+            class="q-mb-md"
+          />
+          <q-input
+            dark
+            color="light-blue-3"
+            v-model="form.title"
+            :label="$t('career.form.titleJob')"
+            class="q-mb-md"
+          />
           <div class="q-mb-md">
             <div class="row items-center q-gutter-sm">
               <div class="col">
                 <q-input
+                  dark
+                  color="light-blue-3"
                   v-model="form.extraEducation[0]"
                   :label="$t('career.form.extraEducation')"
                   filled
@@ -93,6 +149,8 @@
               class="q-mt-sm"
             >
               <q-input
+                dark
+                color="light-blue-3"
                 v-model="form.extraEducation[idx + 1]"
                 :label="$t('career.form.extraEducation')"
                 filled
@@ -102,18 +160,36 @@
           <div class="q-mb-md">
             <div class="row items-center q-gutter-sm">
               <div class="col">
-                <q-input v-model="form.skills[0]" :label="$t('career.form.skills')" filled />
+                <q-input
+                  dark
+                  color="light-blue-3"
+                  v-model="form.skills[0]"
+                  :label="$t('career.form.skills')"
+                  filled
+                />
               </div>
               <q-btn round dense icon="add" color="primary" @click="addField('skills')" />
             </div>
             <div v-for="(item, idx) in form.skills.slice(1)" :key="'skills' + idx" class="q-mt-sm">
-              <q-input v-model="form.skills[idx + 1]" :label="$t('career.form.skills')" filled />
+              <q-input
+                dark
+                color="light-blue-3"
+                v-model="form.skills[idx + 1]"
+                :label="$t('career.form.skills')"
+                filled
+              />
             </div>
           </div>
           <div class="q-mb-md">
             <div class="row items-center q-gutter-sm">
               <div class="col">
-                <q-input v-model="form.languages[0]" :label="$t('career.form.languages')" filled />
+                <q-input
+                  dark
+                  color="light-blue-3"
+                  v-model="form.languages[0]"
+                  :label="$t('career.form.languages')"
+                  filled
+                />
               </div>
               <q-btn round dense icon="add" color="primary" @click="addField('languages')" />
             </div>
@@ -123,18 +199,34 @@
               class="q-mt-sm"
             >
               <q-input
+                dark
+                color="light-blue-3"
                 v-model="form.languages[idx + 1]"
                 :label="$t('career.form.languages')"
                 filled
               />
             </div>
           </div>
-          <q-input v-model="form.computer" :label="$t('career.form.computer')" class="q-mb-md" />
-          <q-input v-model="form.other" :label="$t('career.form.other')" class="q-mb-md" />
+          <q-input
+            dark
+            color="light-blue-3"
+            v-model="form.computer"
+            :label="$t('career.form.computer')"
+            class="q-mb-md"
+          />
+          <q-input
+            dark
+            color="light-blue-3"
+            v-model="form.other"
+            :label="$t('career.form.other')"
+            class="q-mb-md"
+          />
           <div class="q-mb-md">
             <div class="row items-center q-gutter-sm">
               <div class="col">
                 <q-input
+                  dark
+                  color="light-blue-3"
                   v-model="form.experience[0]"
                   :label="$t('career.form.experience')"
                   filled
@@ -148,6 +240,8 @@
               class="q-mt-sm"
             >
               <q-input
+                dark
+                color="light-blue-3"
                 v-model="form.experience[idx + 1]"
                 :label="$t('career.form.experience')"
                 filled
@@ -299,5 +393,19 @@ function submitForm() {
 <style scoped>
 .career-form {
   margin-top: 32px;
+}
+/* Ciemna karta w kolorystyce sekcji „Kariera” */
+.career-form-card {
+  max-width: 600px;
+  margin: 0 auto;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(6px);
+}
+/* natywny kalendarz pola daty w ciemnym motywie */
+.career-form-card :deep(input[type='date']) {
+  color-scheme: dark;
 }
 </style>
