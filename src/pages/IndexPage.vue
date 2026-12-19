@@ -473,6 +473,18 @@ import PhotoCrossfade from '../components/PhotoCrossfade.vue'
 import mainImg from '../assets/images/main.jpeg'
 import { ref, computed, onMounted } from 'vue'
 
+// Płynne przewinięcie do sekcji z uwzględnieniem wysokości górnego paska (jak w menu)
+function scrollToSection(id) {
+  const el = document.getElementById(id)
+  if (!el) return
+  const header = document.querySelector('.q-header')
+  const offset = header ? header.offsetHeight : 0
+  window.scrollTo({
+    top: el.getBoundingClientRect().top + window.scrollY - offset,
+    behavior: 'smooth',
+  })
+}
+
 const compassImg = ref(null)
 const compassRotation = ref(0)
 const compassSettled = ref(false)
